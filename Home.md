@@ -72,6 +72,10 @@ _This section outlines a potential flow for demonstrating the Photosyntech syste
 
 <h1 align="center">More Information</h1>
 
+### Visuals
+*   [[Plant-Lifecycles|Plant Lifecycles]]
+
+### Project Details
 *   [[Getting Started]]
 *   [[Build and Run]]
 *   [[Team]]
