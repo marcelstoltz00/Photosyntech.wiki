@@ -1,6 +1,8 @@
 # 🤝 Photosyntech Team 🤝
 
-![Photosyntech Team](https://raw.githubusercontent.com/marcelstoltz00/Photosyntech/main/docs/images/Team.jpg)
+<p align="center">
+  <img src="https://raw.githubusercontent.com/marcelstoltz00/Photosyntech/main/docs/images/Team.jpg" alt="Photosyntech Team" width="600"/>
+</p>
 
 <div align="center">
 
