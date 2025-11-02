@@ -57,6 +57,19 @@ PhotoSyntech employs 12 different design patterns to create a modular, extensibl
   <img src="https://skillicons.dev/icons?i=cpp,git,github,githubactions,cmake,latex"/>
 </div>
 
+<h1 align="center">Demo Flow</h1>
+
+_This section outlines a potential flow for demonstrating the Photosyntech system. It will guide through key features and design pattern applications._
+
+<h1 align="center">UML Diagrams</h1>
+
+*   [[System Class Diagram]]
+*   [[State Diagram]]
+*   [[Activity Diagram]]
+*   [[Sequence Diagram]]
+*   [[Object Diagram]]
+*   [[Communication Diagram]]
+
 <h1 align="center">More Information</h1>
 
 *   [[Getting Started]]
