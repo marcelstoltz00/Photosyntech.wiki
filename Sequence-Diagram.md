@@ -1,3 +1,3 @@
 # Sequence Diagram
 
-_Placeholder for the Sequence Diagram. Content to be added later._
+![Sequence Diagram](https://raw.githubusercontent.com/marcelstoltz00/Photosyntech/main/docs/images/Singleton%20memory%20management.jpg)

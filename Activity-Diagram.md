@@ -1,3 +1,3 @@
 # Activity Diagram
 
-_Placeholder for the Activity Diagram. Content to be added later._
+![Activity Diagram](https://raw.githubusercontent.com/marcelstoltz00/Photosyntech/main/docs/images/Builder%20Activity%20Diagram.jpg)

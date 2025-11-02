@@ -1,3 +1,3 @@
 # State Diagram
 
-_Placeholder for the State Diagram. Content to be added later._
+![State Diagram](https://raw.githubusercontent.com/marcelstoltz00/Photosyntech/main/docs/images/Maturity%20state%20diagram1.jpg)

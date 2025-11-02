@@ -1,3 +1,3 @@
 # Communication Diagram
 
-_Placeholder for the Communication Diagram. Content to be added later._
+![Communication Diagram](https://raw.githubusercontent.com/marcelstoltz00/Photosyntech/main/docs/images/Builder%20Communication%20Diagram.jpg)
