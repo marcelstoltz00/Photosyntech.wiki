@@ -1,0 +1,1 @@
+<p align="center"><img src="https://raw.githubusercontent.com/marcelstoltz00/Photosyntech/main/docs/images/photosyntech_logo.JPG" alt="PhotoSyntech Logo" width="200"/></p>
