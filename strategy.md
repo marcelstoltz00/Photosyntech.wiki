@@ -52,3 +52,5 @@ The Strategy pattern was chosen because:
 5. **Extensibility**: New strategies added without modifying plant or existing strategies
 6. **Optimization**: Strategy sharing via flyweight critical for memory efficiency
 7. **Direct State Management**: Strategies can directly manipulate plant attributes
+
+![Strategy Diagram](https://raw.githubusercontent.com/marcelstoltz00/Photosyntech/main/docs/images/Strategies.jpg)

@@ -58,3 +58,5 @@ The Flyweight pattern was chosen because:
 3. Flyweight interface: `T* getState(ID id)`
 4. Factory creates instances on first access, returns cached copies thereafter
 5. Path: `flyweight/Flyweight.h` and `flyweight/FlyweightFactory.h` (template implementations)
+
+![Flyweight Diagram](https://raw.githubusercontent.com/marcelstoltz00/Photosyntech/main/docs/images/Flyweight.jpg)

@@ -1,3 +1,3 @@
 # Object Diagram
 
-_Placeholder for the Object Diagram. Content to be added later._
+![Object Diagram](https://raw.githubusercontent.com/marcelstoltz00/Photosyntech/main/docs/images/Object%20Diagram.jpg)

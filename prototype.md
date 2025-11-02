@@ -119,3 +119,5 @@ for (int i = 0; i < 100; i++) {
 7. Client code deep copies decorator chain through `correctShape()` for independent customization
 8. New cloned plant added to inventory with all strategies and states preserved
 9. Process repeats 49 more times to fulfill order efficiently without rebuilding configuration
+
+![Prototype Diagram](https://raw.githubusercontent.com/marcelstoltz00/Photosyntech/main/docs/images/Prototype.jpg)

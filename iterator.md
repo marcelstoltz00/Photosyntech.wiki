@@ -98,3 +98,5 @@ Create an `AggSeason` aggregate with the plant collection and the desired season
 |---|---|---|---|
 | **`AggPlant`** | [`iterator/AggPlant.h`](../../iterator/AggPlant.h) | [`iterator/AggPlant.cpp`](../../iterator/AggPlant.cpp) | `PlantIterator` |
 | **`AggSeason`** | [`iterator/AggSeason.h`](../../iterator/AggSeason.h) | [`iterator/AggSeason.cpp`](../../iterator/AggSeason.cpp) | `SeasonIterator` |
+
+![Iterator Diagram](https://raw.githubusercontent.com/marcelstoltz00/Photosyntech/main/docs/images/Iterator.jpg)

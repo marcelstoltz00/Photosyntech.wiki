@@ -58,3 +58,5 @@ The Decorator pattern was chosen because:
 3. **Seasonal Decorators**: Create season subclasses in `decorator/plantDecorator/` for seasonal characteristics
 4. Each decorator implements `getPrice()`, `getInfo()`, and property modifiers
 5. Example path: `decorator/customerDecorator/GoldenPot.h` or `decorator/plantDecorator/Thorny.h`
+
+![Decorator Diagram](https://raw.githubusercontent.com/marcelstoltz00/Photosyntech/main/docs/images/Decorator.jpg)

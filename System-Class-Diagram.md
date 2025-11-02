@@ -1,3 +1,3 @@
 # System Class Diagram
 
-_Placeholder for the System Class Diagram. Content to be added later._
+![System Class Diagram](https://raw.githubusercontent.com/marcelstoltz00/Photosyntech/main/docs/images/Full-Class-Diagram-Colour.jpg)

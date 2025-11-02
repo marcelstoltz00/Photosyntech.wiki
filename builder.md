@@ -54,3 +54,5 @@ The Builder pattern was chosen for plant creation because:
 2. **Flexibility**: Different plant species follow the same construction sequence but with different implementations for each step.
 3. **Separation of Concerns**: The complex construction logic is isolated from the `PlantComponent`'s own logic.
 4. **Extensibility**: Adding new plant species is simplified to creating a new `ConcreteBuilder` class.
+
+![Builder Diagram](https://raw.githubusercontent.com/marcelstoltz00/Photosyntech/main/docs/images/Builder.jpg)

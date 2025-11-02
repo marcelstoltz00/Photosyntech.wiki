@@ -59,3 +59,5 @@ The Facade pattern was chosen because:
 3. Return results through consistent interface
 4. Example: `plantSeason(plant, season)` could compose Decorator and Observer patterns
 5. Path: `facade/NurseryFacade.h` - single location for all new high-level operations
+
+![Facade Diagram](https://raw.githubusercontent.com/marcelstoltz00/Photosyntech/main/docs/images/Facade.jpg)

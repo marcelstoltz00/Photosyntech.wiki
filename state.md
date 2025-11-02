@@ -104,3 +104,5 @@ The State pattern was chosen because:
 6. **Clear Boundaries**: Enforces well-defined age ranges and parameter limits for each growth stage
 7. **Extensibility**: New states can be added without modifying plant or existing states
 8. **Observer Integration**: Natural fit with observer notifications for state changes
+
+![State Diagram](https://raw.githubusercontent.com/marcelstoltz00/Photosyntech/main/docs/images/State%20.jpg)

@@ -59,3 +59,5 @@ The Observer pattern was chosen because:
 4. Path: `observer/NewObserverType.h` or `mediator/NewStaffRole.h`
 5. Register observer with plant groups through Facade or direct attachment
 6. Observer maintains local state tracking plant changes
+
+![Observer Diagram](https://raw.githubusercontent.com/marcelstoltz00/Photosyntech/main/docs/images/Observer.jpg)

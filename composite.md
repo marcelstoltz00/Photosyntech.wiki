@@ -29,7 +29,7 @@ Composes plant objects into tree structures to represent part-whole hierarchies,
 
 - **Observer Pattern**: `PlantGroup` acts as a `Subject`, notifying registered `Observer`s (e.g., `Staff`) of significant events occurring within the group, such as a plant needing water or sunlight.
 - **Iterator Pattern**: Iterators are used to traverse the `PlantComponent` structures, allowing for filtering by season or other criteria.
-- **Singleton Pattern**: The root of the plant inventory is a `PlantGroup` that is managed as a `Singleton`.
+- **Singleton Pattern**: The root of the plant inventory is a `PlantComponent` that is managed as a `Singleton`.
 - **Decorator Pattern**: Decorators can wrap `PlantComponent` objects, adding new functionality while preserving the common interface.
 - **Prototype Pattern**: The `clone()` method on `PlantComponent` allows for the deep copying of the composite structure.
 - **Facade Pattern**: The `NurseryFacade` provides a simplified interface for interacting with the plant hierarchy, hiding the complexity of the composite structure from the client, and operations on `PlantGroup` objects are managed through the facade.
@@ -55,3 +55,5 @@ The Composite pattern was chosen because:
 1. Use the `PlantComponent` interface for all plant and group operations.
 2. Build the hierarchy by adding `PlantComponent` objects to a `PlantGroup` using the `addComponent()` method.
 3. All operations (e.g., `water()`, `getInfo()`) will work uniformly on both individual plants and plant groups.
+
+![Composite Diagram](https://raw.githubusercontent.com/marcelstoltz00/Photosyntech/main/docs/images/Composite.jpg)

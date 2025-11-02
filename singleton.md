@@ -57,3 +57,5 @@ The Singleton pattern was chosen because:
 1. Add a new member variable for the resource to the `Inventory` class in `singleton/Singleton.h`.
 2. Initialize the resource in the `Inventory` constructor.
 3. Provide a getter method to allow other parts of the system to access the resource.
+
+![Singleton Diagram](https://raw.githubusercontent.com/marcelstoltz00/Photosyntech/main/docs/images/Singleton.jpg)

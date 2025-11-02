@@ -59,3 +59,5 @@ The Mediator pattern was chosen because:
 4. Path: `mediator/NewFloor.h` (e.g., `mediator/ConsultationFloor.h`)
 5. Register mediator with system through Facade
 6. Extend `User` base class if new participant type needed
+
+![Mediator Diagram](https://raw.githubusercontent.com/marcelstoltz00/Photosyntech/main/docs/images/Mediator.jpg)
