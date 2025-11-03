@@ -11,8 +11,6 @@
 
 *   [[Home]]
 *   [[Getting Started]]
-*   [[builder|Design Patterns]]
-*   [[System-Class-Diagram|UML Diagrams]]
 *   [[Team]]
 
 </div>
