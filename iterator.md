@@ -8,9 +8,9 @@ Provides sequential access to plant collections with filtering capabilities base
 | Pattern Role | Photosyntech Class(es) | Responsibility |
 |---|---|---|
 | **Iterator** | `Iterator` (abstract) | Defines the interface for traversing plant collections (`first()`, `next()`, `isDone()`, `currentItem()`). |
-| **ConcreteIterator** | `PlantIterator`<br>`SeasonIterator` | Implements the traversal algorithm. `PlantIterator` provides unfiltered access, while `SeasonIterator` filters by season. Both handle composite structures. |
+| **ConcreteIterator** | `PlantIterator`<br>`SeasonIterator`<br>`PlantNameIterator` | Implements the traversal algorithm. `PlantIterator` provides unfiltered access, while `SeasonIterator` filters by season, and `PlantNameIterator` filters by plant name. All handle composite structures. |
 | **Aggregate** | `Aggregate` (abstract) | Declares the interface for creating iterator objects. |
-| **ConcreteAggregate** | `AggPlant`<br>`AggSeason` | Implements the factory method to create a concrete iterator. `AggSeason` is configured with a specific season to filter by. |
+| **ConcreteAggregate** | `AggPlant`<br>`AggSeason`<br>`AggPlantName` | Implements the factory method to create a concrete iterator. `AggSeason` is configured with a specific season to filter by, and `AggPlantName` with a specific plant name. |
 | **Collection** | `PlantGroup`<br>`list<PlantComponent*>` | The plant collections being traversed. The composite structure is handled by the iterators. |
 
 ## Functional Requirements
@@ -21,7 +21,7 @@ Provides sequential access to plant collections with filtering capabilities base
 ### Supporting Requirements
 - **NFR-3: Usability** - Simplifies browsing plants by category or season.
 - **FR-7: Hierarchical Plant Organization** - Iterators work with composite structures to traverse plant hierarchies.
-- **FR-17: Unified System Interface** - Provides a consistent interface for accessing plant collections.
+- **Unified System Interface** - Provides a consistent interface for accessing plant collections.
 
 ## System Role & Integration
 
@@ -92,11 +92,13 @@ Create an `AggSeason` aggregate with the plant collection and the desired season
 |---|---|---|---|
 | **`PlantIterator`** | [`iterator/PlantIterator.h`](../../iterator/PlantIterator.h) | [`iterator/PlantIterator.cpp`](../../iterator/PlantIterator.cpp) | Unfiltered traversal of all plants. |
 | **`SeasonIterator`** | [`iterator/SeasonIterator.h`](../../iterator/SeasonIterator.h) | [`iterator/SeasonIterator.cpp`](../../iterator/SeasonIterator.cpp) | Filters plants by a specific season. |
+| **`PlantNameIterator`** | [`iterator/PlantNameIterator.h`](../../iterator/PlantNameIterator.h) | [`iterator/PlantNameIterator.cpp`](../../iterator/PlantNameIterator.cpp) | Filters plants by a specific name. |
 
 ### Concrete Aggregate Files
 | Aggregate Type | Header | Implementation | Creates |
 |---|---|---|---|
 | **`AggPlant`** | [`iterator/AggPlant.h`](../../iterator/AggPlant.h) | [`iterator/AggPlant.cpp`](../../iterator/AggPlant.cpp) | `PlantIterator` |
 | **`AggSeason`** | [`iterator/AggSeason.h`](../../iterator/AggSeason.h) | [`iterator/AggSeason.cpp`](../../iterator/AggSeason.cpp) | `SeasonIterator` |
+| **`AggPlantName`** | [`iterator/AggPlantName.h`](../../iterator/AggPlantName.h) | [`iterator/AggPlantName.cpp`](../../iterator/AggPlantName.cpp) | `PlantNameIterator` |
 
 ![Iterator Diagram](https://raw.githubusercontent.com/marcelstoltz00/Photosyntech/main/docs/images/Iterator.jpg)

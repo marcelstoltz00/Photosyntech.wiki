@@ -1,3 +1,3 @@
 # Project Report
 
-_This page will contain a link to the final PDF report once it is available._
+[COS214 Final Report](https://raw.githubusercontent.com/marcelstoltz00/Photosyntech/main/docs/COS214FinalReport.pdf)

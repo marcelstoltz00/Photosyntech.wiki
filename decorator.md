@@ -1,62 +1,78 @@
 # Decorator Pattern
 
-## Responsibility
-Dynamically adds visual and functional attributes to plants (pots, charms, physical features, seasonal characteristics) without modifying the plant's core structure, allowing multiple decorations to be stacked.
+## 1. Responsibility
+Dynamically adds visual and functional attributes to plants (e.g., pots, charms, physical features, seasonal characteristics) without altering their core structure. This allows for flexible and stackable customizations, where multiple decorations can be applied incrementally to a `LivingPlant`.
 
-## Participant Mapping
+## 2. File Structure
+```
+decorator/
+├── PlantAttributes.h/.cpp # Abstract Decorator base class
+├── ConcreteDecorators.cpp # Concrete Decorator implementations
+├── customerDecorator/     # Contains customer-facing decorators
+│   ├── PlantDecorationHeader.h
+│   ├── LargePot.h
+│   ├── PlantCharm.h
+│   ├── RedPot.h
+│   └── ShopThemedCharm.h
+└── plantDecorator/        # Contains plant-specific and seasonal decorators
+    ├── PlantAttributesHeader.h
+    ├── Autumn.h
+    ├── LargeFlowers.h
+    ├── LargeLeaf.h
+    ├── LargeStem.h
+    ├── SmallFlowers.h
+    ├── SmallLeaf.h
+    ├── SmallStem.h
+    ├── Spring.h
+    ├── Summer.h
+    ├── Thorns.h
+    └── Winter.h
+```
+
+## 3. Participant Mapping
 
 | Pattern Role | Photosyntech Class(es) | Responsibility |
 |--------------|------------------------|----------------|
-| **Component** | `PlantComponent` (abstract) | Defines the interface for objects that can have responsibilities added to them |
-| **ConcreteComponent** | `LivingPlant` and subclasses | The base plant objects being decorated |
-| **Decorator** | `PlantAttributes` (abstract) | Maintains a reference to a PlantComponent and defines an interface conforming to Component |
-| **ConcreteDecorator** | **Pots:** `RedPot`, `LargePot`<br>**Charms:** `PlantCharm`, `ShopThemedCharm`<br>**Features:** `SmallFlowers`, `LargeFlowers`, `SmallStem`, `LargeStem`, `SmallLeaf`, `LargeLeaf`<br>**Seasons:** `Summer`, `Winter`, `Autumn`, `Spring` | Add specific visual attributes and modify plant characteristics (sunlight/water needs, price) |
+| **Component** | `PlantComponent` (abstract) | Defines the common interface for both concrete components (`LivingPlant`) and decorators, ensuring they can be used interchangeably. |
+| **Concrete Component** | `LivingPlant` and its subclasses (`Herb`, `Shrub`, `Succulent`, `Tree`) | The core plant objects to which additional responsibilities (decorations) are attached. |
+| **Decorator** | `PlantAttributes` (abstract) | Maintains a reference to a `PlantComponent` (`nextComponent`) and defines an interface that conforms to `PlantComponent`. It delegates operations to the wrapped component and can add its own behavior. |
+| **Concrete Decorator** | `RedPot`, `LargePot`, `PlantCharm`, `ShopThemedCharm`, `Autumn`, `LargeFlowers`, `Thorns`, etc. | Implement specific customizations. Each concrete decorator adds particular visual attributes, modifies plant characteristics (e.g., price, water/sun affection), and extends the `getInfo()` string. |
 
-## Functional Requirements
+## 4. Functional Requirements
 
 ### Primary Requirements
-- **FR-11: Plant Decoration** - Allows plants to be customized with pots, charms, and embellishments; supports multiple customizations applied incrementally; maintains core plant functionality
+- **FR-11: Plant Decoration**: Directly enables the customization of plants with various additions like decorative pots, charms, and physical embellishments. It supports applying multiple customizations incrementally while maintaining the plant's core functionality.
 
 ### Supporting Requirements
-- **NFR-2: Maintainability/Extensibility** - New decorations can be added without modifying existing plant classes
-- **FR-1: Plant Species Creation and Configuration** - Decorators contribute to the final plant configuration
-- **FR-9: Seasonal Plant Filtering** - Seasonal decorators enable season-based plant categorization
+- **NFR-2: Maintainability/Extensibility**: New decoration types can be introduced by creating new `ConcreteDecorator` classes without modifying existing plant or decorator code.
+- **FR-1: Plant Species Creation and Configuration**: Decorators are integral to defining the final configuration of complex plant species during the building process.
+- **FR-9: Seasonal Plant Filtering**: Seasonal decorators (e.g., `Spring`, `Summer`) categorize plants, which can then be used by iterators for season-based filtering.
 
-## System Role & Integration
+## 5. System Role & Integration
 
-### Pattern Integration
-The **Decorator** pattern enables **dynamic plant customization** through these interactions:
+The Decorator pattern provides the system's **dynamic plant customization** capabilities, integrating seamlessly with other patterns:
 
-- **Composite Pattern**: Decorators wrap `PlantComponent` interface, preserving hierarchical structure
-- **Prototype Pattern**: Clone operations preserve decorator layers when copying plants
-- **Builder Pattern**: After construction, plants are decorated to create final product
-- **Iterator Pattern**: Seasonal decorators enable classification for iterator filtering (SpringIterator, etc.)
-- **Flyweight Pattern**: Decorator instances are shared via flyweight factories where applicable
-- **Observer Pattern**: Decorators may modify plant characteristics that affect observer notifications
-- **Facade Pattern**: Facade provides convenience methods for applying multiple decorations
+- **Chaining Decorators**: The `PlantAttributes::addAttribute()` method attaches a new decorator to the end of the existing decorator chain. It traverses the chain until it finds the last decorator and then links the new attribute, ensuring that decorators are applied in a specific, layered order.
 
-### System Dependencies
-- **Customization Layer**: Applied after plant creation but before inventory management
-- **Price Adjustment**: Pots and charms affect final plant pricing
-- **Care Requirement Changes**: Seasonal and feature decorators modify water/sun needs
-- **Visual Presentation**: Decorators contribute to plant display information
+- **Behavior Modification**: Methods like `getPrice()`, `affectWater()`, `affectSunlight()`, and `getInfo()` traverse the decorator chain. Each decorator in the chain contributes to the final value or string, aggregating or modifying the behavior of the wrapped component.
 
-## Design Rationale
+- **Deep Cloning**: Each concrete decorator's `clone()` method creates a new instance of itself and then recursively calls `clone()` on its `nextComponent`. This ensures that when a decorated plant is cloned, the entire decorator chain is deep-copied, providing an independent copy.
 
-The Decorator pattern was chosen because:
-1. **Flexibility**: Apply any combination of decorations without explosion of plant subclasses
-2. **Runtime Application**: Decorations can be added/removed during plant lifecycle
-3. **Separation of Concerns**: Decoration logic isolated from core plant behavior
-4. **Extensibility**: New decoration types added without modifying existing plant or decorator code
-5. **Reusability**: Decorators can be combined and reused across different plant types
+- **`correctShape()` for Base Component**: The `correctShape()` method is a helper function that traverses the decorator chain to retrieve the `LivingPlant` (the concrete component) at its base. This is essential after cloning to ensure that any new decorators are attached to the actual plant object, preserving the structural integrity of the composite object.
 
-## Extension Points
+- **Pattern Integration**:
+  - **Composite Pattern**: Decorators wrap `PlantComponent` objects, preserving the composite's hierarchical structure and allowing decorated plants to be treated uniformly within `PlantGroup`s.
+  - **Prototype Pattern**: The `clone()` method of decorators is crucial for the deep copying of decorated plants, ensuring that cloned plants have independent customization chains.
+  - **Builder Pattern**: Builders apply decorators to `LivingPlant` instances after their initial construction to create the final, customized plant product.
+  - **Flyweight Pattern**: Decorator names are managed as flyweights via `Inventory::getInstance()->getString(name)` to optimize memory usage.
+  - **Facade Pattern**: The `NurseryFacade` provides simplified methods for applying decorations to plants, abstracting the chaining logic from the client.
 
-**Adding New Decorations:**
-1. **Customer Decorators** (pots, charms): Create class inheriting from `PlantAttributes` in `decorator/customerDecorator/`
-2. **Plant Feature Decorators**: Create class in `decorator/plantDecorator/` for physical features
-3. **Seasonal Decorators**: Create season subclasses in `decorator/plantDecorator/` for seasonal characteristics
-4. Each decorator implements `getPrice()`, `getInfo()`, and property modifiers
-5. Example path: `decorator/customerDecorator/GoldenPot.h` or `decorator/plantDecorator/Thorny.h`
+## 6. Design Rationale
+
+The Decorator pattern was chosen for plant customization because:
+1. **Flexibility**: It allows for any combination of decorations to be applied to a plant without leading to an explosion of subclasses.
+2. **Runtime Application**: Decorations can be added or removed dynamically during a plant's lifecycle, providing greater adaptability.
+3. **Separation of Concerns**: The logic for each decoration is isolated in its own class, keeping the core `LivingPlant` class clean and focused on its primary responsibilities.
+4. **Extensibility**: New types of decorations can be introduced easily by creating new `ConcreteDecorator` classes without modifying existing code.
 
 ![Decorator Diagram](https://raw.githubusercontent.com/marcelstoltz00/Photosyntech/main/docs/images/Decorator.jpg)
