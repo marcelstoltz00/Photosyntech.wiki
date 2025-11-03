@@ -2,14 +2,9 @@
 
 ## Prerequisites
 
-- **C++ Compiler**: Supporting C++11 or later (g++/clang)
-- **Make**: Build system
-- **CMake**: Version 3.10+ (for TUI components)
-- **Git**: For cloning dependencies
-- **Optional Tools**:
-  - `doxygen` - For generating documentation
-  - `gcovr` - For code coverage reports
-  - `valgrind` (Linux) or `leaks` (macOS) - For memory leak detection
+*   **Core:** A C++11 compliant compiler (e.g., `g++`, `clang`), `make`, `git`, and `curl`.
+*   **For the TUI (with image support):** `cmake` and **image loading libraries (e.g., libjpeg)** are also required.
+*   **Optional Developer Tools:** `doxygen` (docs), `gcovr` (coverage), `valgrind` (memory checks).
 
 ## Quick Start
 
